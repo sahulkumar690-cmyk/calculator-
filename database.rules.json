@@ -1,0 +1,35 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true)",
+        ".write": "auth != null && auth.uid === $uid",
+        "profile": {
+          ".validate": "newData.hasChildren(['email'])"
+        },
+        "transactions": {
+          "$transactionId": {
+            ".validate": "newData.hasChildren(['type','amount','category','date']) && (newData.child('type').val() === 'income' || newData.child('type').val() === 'expense') && newData.child('amount').isNumber() && newData.child('amount').val() > 0"
+          }
+        },
+        "budgets": {
+          "$budgetId": {
+            ".validate": "newData.hasChild('amount') && newData.child('amount').isNumber() && newData.child('amount').val() > 0"
+          }
+        },
+        "goals": {
+          "$goalId": {
+            ".validate": "newData.hasChildren(['name','target','saved']) && newData.child('target').isNumber() && newData.child('target').val() > 0 && newData.child('saved').isNumber() && newData.child('saved').val() >= 0"
+          }
+        }
+      }
+    },
+    "userDirectory": {
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": false,
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}
