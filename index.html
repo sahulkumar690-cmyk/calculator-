@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRIZZ MART Budget Calculator</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+</head>
+<body>
+<div class="shell">
+<header><div><div class="brand">KRIZZ MART</div><h1>Budget Calculator</h1><p>Manage income, expenses and savings in one place.</p></div><button id="configBtn" class="outline">Firebase setup</button></header>
+<section id="authView" class="auth card">
+<div class="tabs"><button id="loginTab" class="tab active">Login</button><button id="signupTab" class="tab">Create account</button></div>
+<div id="nameWrap" class="field hidden"><label>Full name</label><input id="fullName" autocomplete="name" placeholder="Your full name"></div>
+<div class="field"><label>Email address</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com"></div>
+<div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+<button id="authSubmit" class="primary wide">Login</button><button id="forgotBtn" class="link">Forgot password?</button>
+<p id="authMessage" class="message"></p>
+<p class="hint">Your records are stored in your own protected Firebase account.</p>
+</section>
+<section id="appView" class="hidden">
+<div class="toolbar card"><div><b id="welcome"></b><small id="syncStatus">Signed in</small></div><button id="logoutBtn" class="outline">Logout</button></div>
+<div class="metrics">
+<div class="metric"><span>Total income</span><strong id="incomeTotal">₹0.00</strong></div>
+<div class="metric"><span>Total expenses</span><strong id="expenseTotal">₹0.00</strong></div>
+<div class="metric"><span>Balance / savings</span><strong id="balanceTotal">₹0.00</strong></div>
+</div>
+<div class="card">
+<h2>Add transaction</h2>
+<div class="formgrid">
+<div class="field"><label>Type</label><select id="txType"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+<div class="field"><label>Amount (₹)</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Category</label><input id="txCategory" placeholder="Salary, rent, food..."></div>
+<div class="field"><label>Date</label><input id="txDate" type="date"></div>
+<div class="field full"><label>Note (optional)</label><input id="txNote" placeholder="Description"></div>
+</div><button id="addTx" class="primary">Save transaction</button><p id="txMessage" class="message"></p>
+</div>
+<div class="card">
+<div class="sectionhead"><h2>Transactions</h2><button id="exportBtn" class="outline">Export CSV</button></div>
+<div class="field"><label>Search transactions</label><input id="search" placeholder="Search category or note"></div>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th>Amount</th><th></th></tr></thead><tbody id="txRows"></tbody></table></div>
+<p id="empty" class="hint">No transactions yet. Add your first transaction above.</p>
+</div>
+</section>
+</div>
+<dialog id="configDialog"><form method="dialog"><div class="sectionhead"><h2>Connect your Firebase project</h2><button class="outline">Close</button></div></form>
+<p class="hint">Paste the Web App config from Firebase Console → Project settings → General → Your apps → SDK setup and configuration → Config.</p>
+<div class="field"><label>Firebase Web App config (JSON)</label><textarea id="configJson" rows="11" spellcheck="false" placeholder='{"apiKey":"...","authDomain":"...","databaseURL":"https://...","projectId":"...","appId":"..."}'></textarea></div>
+<button id="saveConfig" class="primary wide">Save config and connect</button><p id="configMessage" class="message"></p>
+<p class="hint">Do not paste your Google password or service-account private key here. The Firebase web API key is a project identifier; protect data with the database rules included in this ZIP.</p>
+</dialog>
+<script src="firebase-config.js"></script><script src="app.js"></script>
+</body></html>
